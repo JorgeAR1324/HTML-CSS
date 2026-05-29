@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recibo Green & Blue Aquamarine</title>
+  <style>
+    /* ===========================
+       RESET Y BASE
+    =========================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+        padding: 0;
+      }
+
+    body {
+      background: #d0d0d0;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    /* ===========================
+       CONTENEDOR PRINCIPAL (CARTA)
+    =========================== */
+    .recibo-wrapper {
+      width: 290mm;
+      min-height: 140mm;
+      background: #eaf6fb;
+      border: 1.5px solid #6dbcd4;
+      padding: 6mm 7mm 6mm 7mm;
+      position: relative;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.18);
+    }
+
+    /* ===========================
+       ENCABEZADO
+    =========================== */
+    .header {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 1px solid #6dbcd4;
+      padding-bottom: 3mm;
+      margin-bottom: 3mm;
+      gap: 4mm;
+    }
+
+    /* LOGO */
+    .logo-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 48mm;
+    }
+
+    .logo-green {
+      font-size: 22pt;
+      font-weight: 900;
+      color: #2a9d3c;
+      letter-spacing: 1px;
+      line-height: 1;
+      font-style: italic;
+    }
+
+    .logo-blue {
+      font-size: 22pt;
+      font-weight: 900;
+      color: #1a7abf;
+      letter-spacing: 1px;
+      line-height: 1;
+      font-style: italic;
+    }
+
+    .logo-ampersand {
+      font-size: 22pt;
+      font-weight: 900;
+      color: #1a7abf;
+      font-style: italic;
+    }
+
+    .logo-aquamarine {
+      font-size: 11pt;
+      color: #2a9d3c;
+      font-style: italic;
+      letter-spacing: 3px;
+      margin-top: 1mm;
+      font-weight: 400;
+    }
+
+    .logo-tagline {
+      font-size: 6.5pt;
+      color: #3a8aaa;
+      margin-top: 1mm;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    /* CHECKBOXES SERVICIOS */
+    .servicios-block {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 5mm;
+      flex: 1;
+      justify-content: center;
+      padding-top: 2mm;
+    }
+
+    .servicio-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5mm;
+      white-space: nowrap;
+    }
+
+    .servicio-item input[type="checkbox"] {
+      width: 3.5mm;
+      height: 3.5mm;
+      accent-color: #1a7abf;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .servicio-label {
+      font-size: 7pt;
+      color: #1a6b99;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* TELEFONOS + RECIBO */
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2mm;
+      min-width: 44mm;
+    }
+
+    .telefonos {
+      text-align: right;
+    }
+
+    .tel-line {
+      font-size: 7.5pt;
+      color: #1a6b99;
+      line-height: 1.5;
+    }
+
+    /* CAJA RECIBO */
+    .recibo-box {
+      border: 1.5px solid #6dbcd4;
+      background: #fff;
+      padding: 2mm 4mm;
+      text-align: center;
+      min-width: 32mm;
+    }
+
+    .recibo-title {
+      font-size: 9pt;
+      font-weight: bold;
+      color: #1a6b99;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #6dbcd4;
+      padding-bottom: 1mm;
+      margin-bottom: 1mm;
+    }
+
+    .recibo-numero {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #cc0000;
+      letter-spacing: 2px;
+    }
+
+    .recibo-nro-label {
+      font-size: 8pt;
+      color: #1a6b99;
+      font-weight: bold;
+      margin-right: 1mm;
+    }
+
+    /* ===========================
+       SECCIÓN DATOS PERSONALES
+    =========================== */
+    .datos-section {
+      margin-bottom: 2mm;
+    }
+
+    /* Fila: Señor(es) + Teléfono */
+    .fila-datos {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 3mm;
+      margin-bottom: 2mm;
+    }
+
+    .campo-label {
+      font-size: 7.5pt;
+      color: #1a6b99;
+      font-weight: bold;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .campo-input {
+      border: none;
+      border-bottom: 1px solid #6dbcd4;
+      background: transparent;
+      font-size: 8pt;
+      color: #1a4a6b;
+      font-family: Arial, Helvetica, sans-serif;
+      outline: none;
+      padding: 0 1mm 0.5mm 1mm;
+      min-width: 0;
+    }
+
+    .campo-input:focus {
+      border-bottom-color: #1a7abf;
+      background: rgba(26,122,191,0.04);
+    }
+
+    .campo-senior {
+      flex: 2;
+      min-width: 55mm;
+    }
+
+    .campo-telefono {
+      flex: 1;
+      min-width: 30mm;
+    }
+
+    .campo-direccion {
+      flex: 3;
+      min-width: 70mm;
+    }
+
+    /* Fila métricas: Ciudad, Edad, Peso, Talla, PPL */
+    .fila-metricas {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 3mm;
+      margin-bottom: 2mm;
+      flex-wrap: nowrap;
+    }
+
+    .campo-ciudad { flex: 2; min-width: 35mm; }
+    .campo-edad   { width: 18mm; flex-shrink: 0; }
+    .campo-peso   { width: 18mm; flex-shrink: 0; }
+    .campo-talla  { width: 18mm; flex-shrink: 0; }
+    .campo-ppl    { width: 18mm; flex-shrink: 0; }
+
+    /* ===========================
+       FECHAS
+    =========================== */
+    .fechas-section {
+      display: flex;
+      flex-direction: row;
+      gap: 8mm;
+      margin-bottom: 2mm;
+      align-items: flex-start;
+    }
+
+    .fecha-grupo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1mm;
+    }
+
+    .fecha-titulo {
+      font-size: 7pt;
+      color: #1a6b99;
+      font-weight: bold;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .fecha-casillas {
+      display: flex;
+      flex-direction: row;
+      gap: 1mm;
+    }
+
+    .fecha-casilla {
+      width: 9mm;
+      height: 7mm;
+      border: 1px solid #6dbcd4;
+      background: #fff;
+      font-size: 8pt;
+      color: #1a4a6b;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+      outline: none;
+      padding: 0;
+    }
+
+    .fecha-casilla:focus {
+      border-color: #1a7abf;
+      background: rgba(26,122,191,0.05);
+    }
+
+    /* ===========================
+       TABLA DESCRIPCIÓN
+    =========================== */
+    .tabla-section {
+      margin-bottom: 2mm;
+      border: 1px solid #6dbcd4;
+    }
+
+    .tabla-header {
+      display: flex;
+      flex-direction: row;
+      background: transparent;
+      border-bottom: 1px solid #6dbcd4;
+    }
+
+    .th-descripcion {
+      flex: 1;
+      font-size: 8pt;
+      font-weight: bold;
+      color: #1a6b99;
+      text-align: center;
+      padding: 1.5mm 2mm;
+      border-right: 1px solid #6dbcd4;
+      letter-spacing: 1px;
+    }
+
+    .th-vrtotal {
+      width: 32mm;
+      font-size: 8pt;
+      font-weight: bold;
+      color: #1a6b99;
+      text-align: center;
+      padding: 1.5mm 2mm;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .tabla-fila {
+      display: flex;
+      flex-direction: row;
+      border-bottom: 1px solid #b8dff0;
+    }
+
+    .tabla-fila:last-child {
+      border-bottom: none;
+    }
+
+    .td-descripcion {
+      flex: 1;
+      border-right: 1px solid #6dbcd4;
+      min-height: 7mm;
+    }
+
+    .td-vrtotal {
+      width: 32mm;
+      min-height: 7mm;
+    }
+
+    .td-input {
+      width: 100%;
+      height: 100%;
+      min-height: 7mm;
+      border: none;
+      background: transparent;
+      font-size: 8pt;
+      color: #1a4a6b;
+      font-family: Arial, Helvetica, sans-serif;
+      outline: none;
+      padding: 1mm 2mm;
+    }
+
+    .td-input:focus {
+      background: rgba(26,122,191,0.04);
+    }
+
+    .td-input.currency {
+      text-align: right;
+    }
+
+    /* ===========================
+       OBSERVACIONES
+    =========================== */
+    .observaciones-section {
+      border: 1px solid #6dbcd4;
+      margin-bottom: 2mm;
+      display: flex;
+      flex-direction: row;
+    }
+
+    .obs-label-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 8pt;
+      font-weight: bold;
+      color: #1a6b99;
+      letter-spacing: 2px;
+      padding: 2mm 2mm;
+      border-right: 1px solid #6dbcd4;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+
+    .obs-textarea {
+      flex: 1;
+      min-height: 18mm;
+      border: none;
+      background: transparent;
+      font-size: 8pt;
+      color: #1a4a6b;
+      font-family: Arial, Helvetica, sans-serif;
+      outline: none;
+      padding: 2mm;
+      resize: none;
+    }
+
+    .obs-textarea:focus {
+      background: rgba(26,122,191,0.04);
+    }
+
+    /* ===========================
+       TOTAL
+    =========================== */
+    .total-section {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 3mm;
+    }
+
+    .total-box {
+      display: flex;
+      flex-direction: row;
+      border: 1.5px solid #6dbcd4;
+      background: #fff;
+      min-width: 55mm;
+    }
+
+    .total-label {
+      font-size: 8.5pt;
+      font-weight: bold;
+      color: #1a6b99;
+      padding: 1.5mm 3mm;
+      border-right: 1px solid #6dbcd4;
+      display: flex;
+      align-items: center;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .total-signo {
+      font-size: 10pt;
+      font-weight: bold;
+      color: #1a6b99;
+      padding: 1.5mm 2mm;
+      border-right: 1px solid #6dbcd4;
+      display: flex;
+      align-items: center;
+    }
+
+    .total-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 10pt;
+      font-weight: bold;
+      color: #1a4a6b;
+      font-family: Arial, Helvetica, sans-serif;
+      outline: none;
+      padding: 1.5mm 2mm;
+      text-align: right;
+      min-width: 25mm;
+    }
+
+    .total-input:focus {
+      background: rgba(26,122,191,0.04);
+    }
+
+    /* ===========================
+       FIRMAS
+    =========================== */
+    .firmas-section {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: 3mm;
+      gap: 8mm;
+    }
+
+    .firma-bloque {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1mm;
+    }
+
+    .firma-linea {
+      width: 100%;
+      border-top: 1px solid #1a6b99;
+      margin-bottom: 1mm;
+    }
+
+    .firma-nombre-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #b8dff0;
+      background: transparent;
+      font-size: 8pt;
+      color: #1a4a6b;
+      font-family: Arial, Helvetica, sans-serif;
+      outline: none;
+      padding: 0.5mm 1mm;
+      text-align: center;
+      margin-bottom: 1mm;
+    }
+
+    .firma-nombre-input:focus {
+      background: rgba(26,122,191,0.04);
+    }
+
+    .firma-label {
+      font-size: 7.5pt;
+      font-weight: bold;
+      color: #1a6b99;
+      letter-spacing: 0.5px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* ===========================
+       SEPARADOR ENCABEZADO INTERNO
+    =========================== */
+    .header-logo-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .logo-text-block {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1mm;
+    }
+
+    /* TELEFONO ICONO */
+    .tel-icon {
+      font-size: 8pt;
+      color: #1a7abf;
+      margin-right: 1mm;
+    }
+
+    /* ===========================
+       SEPARADOR HORIZONTAL INTERNO
+    =========================== */
+    .sep-line {
+      border: none;
+      border-top: 1px solid #6dbcd4;
+      margin: 2mm 0;
+    }
+
+    /* ===========================
+       MEDIA PRINT
+    =========================== */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+      }
+
+      .recibo-wrapper {
+        box-shadow: none;
+        border: 1.5px solid #6dbcd4;
+        margin: 0 auto;
+        width: 216mm;
+        page-break-inside: avoid;
+      }
+
+      input, textarea {
+        border-color: #6dbcd4 !important;
+      }
+
+      @page {
+        size: letter;
+        margin: 10mm 10mm 10mm 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===========================
+     CONTENEDOR PRINCIPAL DEL RECIBO
+=========================== -->
+<div class="recibo-wrapper">
+
+  <!-- ===========================
+       ENCABEZADO
+  =========================== -->
+  <div class="header">
+
+    <!-- LOGO GREEN & BLUE -->
+    <div class="logo-block">
+      <div style="display:flex;flex-direction:row;align-items:baseline;gap:2mm;">
+        <span class="logo-green">GREEN</span>
+        <span style="font-size:20pt;font-weight:900;color:#2a9d3c;font-style:italic;">&amp;</span>
+        <span class="logo-blue">BLUE</span>
+      </div>
+      <div class="logo-aquamarine">aquamarine</div>
+      <div class="logo-tagline">Efecto y prevención en la funcionalidad física</div>
+    </div>
+
+    <!-- CHECKBOXES SERVICIOS -->
+    <div class="servicios-block">
+      <div class="servicio-item">
+        <input type="checkbox" id="rehabilitacion">
+        <label class="servicio-label" for="rehabilitacion">Rehabilitación</label>
+      </div>
+      <div class="servicio-item">
+        <input type="checkbox" id="entrenamiento">
+        <label class="servicio-label" for="entrenamiento">Entrenamiento</label>
+      </div>
+      <div class="servicio-item">
+        <input type="checkbox" id="masajes">
+        <label class="servicio-label" for="masajes">Masajes</label>
+      </div>
+      <div class="servicio-item">
+        <input type="checkbox" id="natacion">
+        <label class="servicio-label" for="natacion">Natación</label>
+      </div>
+    </div>
+
+    <!-- TELÉFONOS + RECIBO -->
+    <div class="header-right">
+      <div class="telefonos">
+        <div class="tel-line"><span class="tel-icon">&#9742;</span> 318 868 8008 / 310 740 6038</div>
+      </div>
+      <!-- CAJA RECIBO -->
+      <div class="recibo-box">
+        <div class="recibo-title">RECIBO</div>
+        <div style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:1mm;">
+          <span class="recibo-nro-label">N°</span>
+          <input type="text" value="0479" style="border:none;background:transparent;font-size:12pt;font-weight:bold;color:#cc0000;font-family:Arial,Helvetica,sans-serif;outline:none;width:22mm;text-align:center;letter-spacing:2px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       SECCIÓN DATOS PERSONALES
+  =========================== -->
+  <div class="datos-section">
+
+    <!-- Fila 1: Señor(es) + Teléfono -->
+    <div class="fila-datos">
+      <span class="campo-label">Señor (es)</span>
+      <input type="text" class="campo-input campo-senior" placeholder="">
+      <span class="campo-label">Teléfono:</span>
+      <input type="text" class="campo-input campo-telefono" placeholder="">
+    </div>
+
+    <!-- Fila 2: Dirección -->
+    <div class="fila-datos">
+      <span class="campo-label">Dirección:</span>
+      <input type="text" class="campo-input campo-direccion" placeholder="">
+    </div>
+
+    <!-- Fila 3: Ciudad, Edad, Peso, Talla, PPL + Fechas -->
+    <div style="display:flex;flex-direction:row;align-items:flex-start;gap:4mm;">
+
+      <!-- Métricas -->
+      <div style="display:flex;flex-direction:column;gap:2mm;flex:1;">
+        <div class="fila-metricas">
+          <span class="campo-label">Ciudad</span>
+          <input type="text" class="campo-input campo-ciudad" placeholder="">
+          <span class="campo-label">Edad</span>
+          <input type="text" class="campo-input campo-edad" placeholder="">
+          <span class="campo-label">Peso</span>
+          <input type="text" class="campo-input campo-peso" placeholder="">
+          <span class="campo-label">Talla</span>
+          <input type="text" class="campo-input campo-talla" placeholder="">
+          <span class="campo-label">PPL</span>
+          <input type="text" class="campo-input campo-ppl" placeholder="">
+        </div>
+      </div>
+
+      <!-- Fechas -->
+      <div class="fechas-section" style="margin-bottom:0;">
+        <div class="fecha-grupo">
+          <div class="fecha-titulo">Fecha<br>Inicio</div>
+          <div class="fecha-casillas">
+            <input type="text" class="fecha-casilla" maxlength="2" placeholder="DD">
+            <input type="text" class="fecha-casilla" maxlength="2" placeholder="MM">
+            <input type="text" class="fecha-casilla" maxlength="4" style="width:13mm;" placeholder="AAAA">
+          </div>
+        </div>
+        <div class="fecha-grupo">
+          <div class="fecha-titulo">Fecha<br>Finalización</div>
+          <div class="fecha-casillas">
+            <input type="text" class="fecha-casilla" maxlength="2" placeholder="DD">
+            <input type="text" class="fecha-casilla" maxlength="2" placeholder="MM">
+            <input type="text" class="fecha-casilla" maxlength="4" style="width:13mm;" placeholder="AAAA">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="sep-line">
+
+  <!-- ===========================
+       TABLA DESCRIPCIÓN / VR. TOTAL
+  =========================== -->
+  <div class="tabla-section">
+    <div class="tabla-header">
+      <div class="th-descripcion">DESCRIPCIÓN</div>
+      <div class="th-vrtotal">VR. TOTAL</div>
+    </div>
+    <!-- Filas editables de la tabla -->
+    <div class="tabla-fila">
+      <div class="td-descripcion"><input type="text" class="td-input" placeholder=""></div>
+      <div class="td-vrtotal"><input type="text" class="td-input currency" placeholder=""></div>
+    </div>
+    <div class="tabla-fila">
+      <div class="td-descripcion"><input type="text" class="td-input" placeholder=""></div>
+      <div class="td-vrtotal"><input type="text" class="td-input currency" placeholder=""></div>
+    </div>
+    <div class="tabla-fila">
+      <div class="td-descripcion"><input type="text" class="td-input" placeholder=""></div>
+      <div class="td-vrtotal"><input type="text" class="td-input currency" placeholder=""></div>
+    </div>
+    <div class="tabla-fila">
+      <div class="td-descripcion"><input type="text" class="td-input" placeholder=""></div>
+      <div class="td-vrtotal"><input type="text" class="td-input currency" placeholder=""></div>
+    </div>
+    <div class="tabla-fila">
+      <div class="td-descripcion"><input type="text" class="td-input" placeholder=""></div>
+      <div class="td-vrtotal"><input type="text" class="td-input currency" placeholder=""></div>
+    </div>
+    <div class="tabla-fila">
+      <div class="td-descripcion"><input type="text" class="td-input" placeholder=""></div>
+      <div class="td-vrtotal"><input type="text" class="td-input currency" placeholder=""></div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       OBSERVACIONES
+  =========================== -->
+  <div class="observaciones-section">
+    <div class="obs-label-vertical">OBSERVACIONES</div>
+    <textarea class="obs-textarea" placeholder=""></textarea>
+  </div>
+
+  <!-- ===========================
+       TOTAL
+  =========================== -->
+  <div class="total-section">
+    <div class="total-box">
+      <div class="total-label">TOTAL</div>
+      <div class="total-signo">$</div>
+      <input type="text" class="total-input" placeholder="">
+    </div>
+  </div>
+
+  <!-- ===========================
+       FIRMAS
+  =========================== -->
+  <div class="firmas-section">
+    <div class="firma-bloque">
+      <div style="width:100%;height:12mm;"></div>
+      <input type="text" class="firma-nombre-input" placeholder="">
+      <div class="firma-label">Firma del Instructor</div>
+    </div>
+    <div class="firma-bloque">
+      <div style="width:100%;height:12mm;"></div>
+      <input type="text" class="firma-nombre-input" placeholder="">
+      <div class="firma-label">Firma del Usuario</div>
+    </div>
+  </div>
+
+</div><!-- fin .recibo-wrapper -->
+
+</body>
+</html>
